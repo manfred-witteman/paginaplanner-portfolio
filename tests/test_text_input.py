@@ -12,6 +12,10 @@ class TextInputTests(unittest.TestCase):
         self.assertEqual(schone_opmaak('<img src=x onerror="alert(1)"><script>alert(1)</script><b>Safe</b>'), "<b>Safe</b>")
         self.assertEqual(schone_opmaak('<b onclick="alert(1)">text</b>'), "<b>text</b>")
 
+    def test_void_element_does_not_swallow_following_text(self):
+        self.assertEqual(schone_opmaak("Before <embed src=x> after"), "Before  after")
+        self.assertEqual(schone_opmaak("Before <embed src=x/> <b>after</b>"), "Before  <b>after</b>")
+
     def test_entities_are_text(self):
         self.assertEqual(schone_opmaak("1 < 2 & 3 > 2"), "1 &lt; 2 &amp; 3 &gt; 2")
         self.assertEqual(schone_opmaak("&lt;img&gt;"), "&lt;img&gt;")

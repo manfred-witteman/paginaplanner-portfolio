@@ -102,7 +102,9 @@ def taak(functie, soort, stukken=(), door=None, weigeren=True):
     reden = weigering(beleid, functie, soort)
     if reden and weigeren:
         raise Geweigerd(f"{beleid_naam(functie)} {reden}.")
-    t = Taak(functie, soort, stukken, door, [] if reden else plaatsen_voor(beleid, functie, soort), beleid,
+    # Zonder model: de functie mag, maar geen enkele uitvoerder krijgt toestemming (ook het lokale model niet).
+    plaatsen = [] if reden or functie in ZONDER_MODEL else plaatsen_voor(beleid, functie, soort)
+    t = Taak(functie, soort, stukken, door, plaatsen, beleid,
              f"{beleid_naam(functie)} {reden}" if reden else None)
     token = _taak.set(t)
     try:
@@ -160,8 +162,8 @@ def vastleggen(t, plaats, model, gestuurd, uitkomst="ok", seconden=None, tokens=
 def soort_van(stukken, metadata=None):
     """De soort inhoud van één of meer stukken: gepubliceerd als elk stuk het metadataveld "gepubliceerd" aan heeft,
     anders kopij (de strengste soort telt). `metadata`: editie["metadata"] (stuk-id -> {veld: waarde})."""
-    ids = [s for s in stukken if s]
-    if ids and metadata is not None and all((metadata.get(i) or {}).get("gepubliceerd") in (True, "ja", "true", 1) for i in ids):
+    ids = list(stukken)  # een stuk zonder id telt mee, als kopij: onbekend is nooit gepubliceerd
+    if ids and metadata is not None and all(i and (metadata.get(i) or {}).get("gepubliceerd") in (True, "ja", "true", 1) for i in ids):
         return "gepubliceerd"
     return "kopij"
 

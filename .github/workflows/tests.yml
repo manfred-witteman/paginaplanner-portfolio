@@ -14,4 +14,4 @@ jobs:
         with:
           node-version: "22"
       - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-      - run: node --test tests/browser-rights.test.mjs
+      - run: node --test tests/*.test.mjs

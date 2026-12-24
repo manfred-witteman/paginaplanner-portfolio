@@ -41,6 +41,15 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(ai.plaatsen_voor(self.policy, "fill", "gepubliceerd"), [])
         self.assertEqual(ai.plaatsen_voor(self.policy, "pagePlanning", "kopij"), ["lokaal"])
 
+    def test_task_without_model_never_authorizes_an_executor(self):
+        for allowed in ([], ["lokaal"], ["extern", "lokaal"]):
+            self.policy["plaatsen"]["kopij"] = allowed
+            with ai.taak("pagePlanning", "kopij") as t:
+                self.assertIsNone(t.reden)
+                for place in ai.PLAATSEN:
+                    with self.assertRaises(ai.Geweigerd):
+                        ai.toestemming(place)
+
     def test_unknown_content_type_raises(self):
         with self.assertRaises(ValueError):
             with ai.taak("structure", "other"):
@@ -68,6 +77,12 @@ class PolicyTests(unittest.TestCase):
     def test_mixed_classification_defaults_to_confidential(self):
         self.assertEqual(ai.soort_van(["a", "b"], {"a": {"gepubliceerd": True}}), "kopij")
         self.assertEqual(ai.soort_van(["a"], {"a": {"gepubliceerd": True}}), "gepubliceerd")
+
+    def test_article_without_id_is_treated_as_confidential(self):
+        published = {"a": {"gepubliceerd": True}}
+        self.assertEqual(ai.soort_van(["a", None], published), "kopij")
+        self.assertEqual(ai.soort_van(["", "a"], published), "kopij")
+        self.assertEqual(ai.soort_van([], published), "kopij")
 
     def test_processing_event_does_not_store_example_input(self):
         events = []

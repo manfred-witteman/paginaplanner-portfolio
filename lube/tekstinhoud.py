@@ -14,7 +14,9 @@ import html
 from html.parser import HTMLParser
 
 TOEGESTAAN = {"b", "strong", "i", "em", "u", "br"}
-WEG_MET_INHOUD = {"script", "style", "template", "iframe", "object", "embed", "noscript", "textarea", "title", "svg", "math"}
+# Alleen elementen met een sluittag. Een leeg element (embed, img) hoort hier niet: zonder sluittag zou alle tekst erna
+# wegvallen. Zulke tags vallen al weg doordat ze niet in TOEGESTAAN staan.
+WEG_MET_INHOUD = {"script", "style", "template", "iframe", "object", "noscript", "textarea", "title", "svg", "math"}
 MAX_VELD = 2000
 MAX_ALINEA = 50_000
 MAX_ALINEAS = 5000

@@ -6,7 +6,7 @@ This is a deliberately bounded public extract of a larger private publishing pro
 2. Translate the request into acceptance criteria. Consult `docs/requirements.md` for UX and data-boundary decisions.
 3. Use synthetic data for all examples and automated tests. Never copy a private checkout, database, handover, account, credential, unpublished article, licensed photo, or operational log into this repository.
 4. Keep model execution behind the policy boundary; human editorial choices remain explicit. Browser permission logic is UX only; authoritative enforcement belongs on the full backend. Treat user input and model output as untrusted.
-5. For examples requiring the private application, follow `docs/local-demo.md`; do not launch or write to existing user data without permission.
+5. The full application is demonstrated from its own private checkout. Do not launch it or write to existing user data without permission.
 6. Apply relevant skills in `.agents/skills/` and run the offline suite before proposing a change. Record what you actually tested and distinguish portable unit tests from full integration tests.
 7. Review the diff for unexpected scope, sensitive data, incorrect claims, licensing uncertainty and output from other agents. Use a focused branch and a reviewable PR.
 
