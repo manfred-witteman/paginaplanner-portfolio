@@ -2,7 +2,7 @@
 
 **Manfred Witteman** · Product engineering · AI-assisted development
 
-Paginaplanner is a working prototype for planning and composing newspaper pages. Editors work in the browser, Adobe InDesign composes the real page, and text is fitted to the available space. The prototype is about 37,000 lines of Python, JavaScript and ExtendScript, built from 26 September 2026.
+Paginaplanner is a working prototype for planning and composing newspaper pages. Editors work in the browser, Adobe InDesign composes the real page, and text is fitted to the available space. The prototype is about 37,000 lines of Python, JavaScript and ExtendScript, built from 26 September 2026 in close consultation with newspaper designers and editors.
 
 ![The planner with a front page in the middle, unplaced articles on the left and the text editor on the right](docs/images/planner.jpg)
 

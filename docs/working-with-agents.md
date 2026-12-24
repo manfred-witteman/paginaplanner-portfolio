@@ -2,9 +2,9 @@
 
 Coding agents wrote code throughout this project. Of the 357 commits on the original project's main branch up to 24 October 2026, 314 name Claude as co-author; Codex also worked on the project. I decide what is built, judge the result in use, and set the rules the agents work by.
 
-## What I decided
+## Decisions and agreements
 
-- **Newsroom before designer.** When an editor and a designer change the same paragraph, the editor's version wins (27 September). This is the `mijVoorrang` argument in [`sync.js`](../web/js/sync.js).
+- **Newsroom before designer.** Agreed on 27 September: when an editor and a designer change the same paragraph, the editor's version wins. This is the `mijVoorrang` argument in [`sync.js`](../web/js/sync.js).
 - **Outside authors can wait.** Measuring their text delayed page rendering for editors. I gave editors priority, because an outside author has more patience than an editor on deadline.
 - **No headlines across the fold.** I do not see them in newspapers, so we did not build them. Photos across the fold we did build.
 - **Remove what does not help.** I had the feature for using a phone as a camera taken out (23 October).

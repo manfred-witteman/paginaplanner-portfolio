@@ -34,7 +34,8 @@ export const kloon = (x) => x === undefined ? undefined : JSON.parse(JSON.string
 // Zoals _tekst_sleutel op de server: zonder de opmaak binnen de alinea (rich). Die telt mee via opmaakSleutel.
 export const tekstSleutel = (t) => t ? [t.kop || "", t.chapeau || "", t.auteur || "", (t.paras || []).map((p) => [p.soort, p.t, !!p.weg])] : null;
 // Opmaak telt alleen als er echt iets is opgemaakt: geen rich, of rich met enkel platte tekst, is hetzelfde.
-const opmaak = (html) => /<(b|strong|i|em|u|br)\b/i.test(html || "") ? html : null;
+// De browser schrijft een harde spatie als &nbsp;, de server als teken: ook hetzelfde.
+const opmaak = (html) => /<(b|strong|i|em|u|br)\b/i.test(html || "") ? html.replace(/&nbsp;/g, "\u00a0") : null;
 const opmaakSleutel = (t) => {
   const r = (t && t.rich) || {};
   return [opmaak(r.kop), opmaak(r.chapeau), opmaak(r.auteur), ((t && t.paras) || []).map((_, i) => opmaak((r.paras || [])[i]))];

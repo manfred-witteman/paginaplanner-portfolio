@@ -118,6 +118,8 @@ test("A formatting-only change is detected; plain rich text is not a change", ()
   const plain = paragraphs("one & two");
   assert.notEqual(value(plain), value(formatted(plain, "<b>one</b> &amp; two")));
   assert.equal(value(plain), value(formatted(plain, "one &amp; two")));
+  // The browser and the server write a non-breaking space differently.
+  assert.equal(value(formatted(plain, "<b>one</b>&nbsp;x")), value(formatted(plain, "<b>one</b>\u00a0x")));
 });
 
 test("Formatting by one side survives a text edit by the other, whoever takes precedence", () => {

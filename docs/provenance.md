@@ -1,6 +1,6 @@
 # Where each file comes from
 
-Original files were compared with revision `1d240492c431` (24 October 2026) of the private Paginaplanner project. Comments that mention a handover, endpoints or other modules refer to that project.
+Original files were compared with revision `f1611bad28dc` (24 October 2026) of the private Paginaplanner project. Comments that mention a handover, endpoints or other modules refer to that project.
 
 | File | Status |
 |---|---|
@@ -14,13 +14,13 @@ Original files were compared with revision `1d240492c431` (24 October 2026) of t
 
 ## Fixes made here
 
-Found while reviewing this portfolio in December 2026. Each has a test that fails on the original code. They have not been applied to the private project.
+Found while reviewing this portfolio in December 2026. Each has a test that fails on the original code. They have also been made in the private project, on a separate branch.
 
 1. **Lost text.** `<embed>` has no closing tag, but the cleaner waited for one and dropped everything after it.
 2. **Authorization too wide.** `pagePlanning` uses no model, yet its task authorized the local model even when policy did not allow that for the content. It now authorizes none.
 3. **Classification too lenient.** An article without an id was ignored when classifying a group, so the group could count as published. It now counts as unpublished.
 4. **Paragraph lost and duplicated in a merge.** Paragraphs were merged by position whenever both sides had the same number. If one editor turned A, B, C into B, A, C and another into A, C, B, the result was B, C, B. A moved paragraph is now recognized, and the merge refuses when the other side changed paragraphs too.
-5. **Formatting not seen as a change.** Making text bold did not count as an edit, so it was not saved and could disappear in a merge. It now counts. The application's server makes the same comparison (`_tekst_sleutel` in `store.py`) and needs the same change before this can be used there.
+5. **Formatting not seen as a change.** Making text bold did not count as an edit, so it was not saved and could disappear in a merge. It now counts. The application's server makes the same comparison and was changed along with it.
 
 The first three were found by Claude. The last two were found by ChatGPT, reviewing the result after all 44 tests had passed.
 

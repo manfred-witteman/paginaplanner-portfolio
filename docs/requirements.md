@@ -1,6 +1,6 @@
 # Product decisions
 
-A summary, written afterwards, of decisions recorded during the project in September and October 2026. No newspaper has formally accepted the product.
+The functionality was developed in close consultation with newspaper designers and editors. This is a summary, written afterwards, of decisions from September and October 2026. The application is a prototype; no newspaper has formally adopted it.
 
 | What the user needs | Decision | Where to see it |
 |---|---|---|
