@@ -1,0 +1,8 @@
+{
+  "name": "paginaplanner-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/browser-rights.test.mjs"
+  }
+}
